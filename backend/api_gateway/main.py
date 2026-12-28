@@ -6,6 +6,7 @@ from pydantic import BaseModel
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi import Depends
 from fastapi.middleware.cors import CORSMiddleware
+import os
 
 class LoginRequest(BaseModel):
     email: str
@@ -24,8 +25,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 security = HTTPBearer()
-AUTH_SERVICE_URL = "http://127.0.0.1:8001"
-COURSE_SERVICE_URL = "http://127.0.0.1:8002"
+
+
+AUTH_SERVICE_URL = os.getenv(
+    "AUTH_SERVICE_URL",
+    "http://127.0.0.1:8001"
+)
+
+COURSE_SERVICE_URL = os.getenv(
+    "COURSE_SERVICE_URL",
+    "http://127.0.0.1:8002"
+)
 @app.get("/")
 def gateway_home():
     return {"message": "Welcome to SkillHub API Gateway"}
