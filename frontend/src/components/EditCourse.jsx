@@ -27,7 +27,7 @@ function EditCourse({ token }) {
         }
 
         const response = await fetch(
-          `${import.meta.env.VITE_API_BASE_URL}/courses/${id}`,
+          `${import.meta.env.VITE_API_BASE_URL}/courses/${courseId}`,
           {
             method: 'GET',
             headers: {
