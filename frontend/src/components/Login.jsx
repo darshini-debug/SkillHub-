@@ -12,7 +12,7 @@ function Login({setToken}) {
     setLoading(true)
 
     try {
-      const response = await fetch('${import.meta.env.VITE_API_BASE_URL}/login',  {        method: 'POST',
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/login`,  {        method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },

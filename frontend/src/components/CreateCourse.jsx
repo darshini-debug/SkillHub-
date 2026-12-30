@@ -17,7 +17,7 @@ function CreateCourse({ token }) {
     }
 
     try {
-      const response = await fetch('${import.meta.env.VITE_API_BASE_URL}/courses', {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/courses`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -10,8 +10,7 @@ function Courses({token}) {
     const [search, setSearch] = useState('')
 
     useEffect(() => {
-        fetch('${import.meta.env.VITE_API_BASE_URL}/courses')
-            .then(response => {
+        fetch(`${import.meta.env.VITE_API_BASE_URL}/courses/${id}`).then(response => {
                 if (!response.ok) {
                     throw new Error('Failed to fetch courses')
                 }

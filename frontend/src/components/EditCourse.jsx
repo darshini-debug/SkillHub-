@@ -74,7 +74,7 @@ function EditCourse({ token }) {
     try {
       setUpdating(true)
 
-      const response = await fetch('${import.meta.env.VITE_API_BASE_URL}/courses/${id}',
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/courses/${id}`,
         {
           method: 'PUT',
           headers: {
